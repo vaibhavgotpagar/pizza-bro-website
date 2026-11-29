@@ -1,155 +1,847 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pizza Bro | pizzabro.in – Fresh veg pizza in Kothrud, Pune</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Hind:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--alt:#f6f3ef;--ink:#1f1a17;--mut:#5d524b;--line:#e8e1da;--card:#fff;--tint:#fff1ee;--red:#d92f23;--sun:#ffb400;--green:#1f7a45;--shadow:rgba(31,26,23,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100e;--alt:#1b1613;--ink:#f5efe9;--mut:#c9bcb2;--line:#3a312c;--card:#211b18;--tint:#2a1815;--shadow:rgba(0,0,0,.4);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14100e;--alt:#1b1613;--ink:#f5efe9;--mut:#c9bcb2;--line:#3a312c;--card:#211b18;--tint:#2a1815;--shadow:rgba(0,0,0,.4);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind','Noto Sans Devanagari',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
-h1,h2,h3{font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;font-weight:800;line-height:1.1;margin:0}
-html[lang=mr] h1,html[lang=mr] h2,html[lang=mr] h3{line-height:1.3}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.offer{background:var(--red);color:#fff;text-align:center;font-weight:600;padding:8px 16px;font-size:15px}
-header{background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;text-decoration:none}
-.logo svg{width:40px;height:40px}
-nav{display:flex;align-items:center;gap:22px}
-nav a{text-decoration:none;font-weight:600;font-size:16px}
-nav a.cta{background:var(--red);color:#fff;padding:8px 18px;border-radius:999px}
-.lang{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.hero{background:var(--tint)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:56px}
-.hero h1{font-size:clamp(40px,6.4vw,68px);letter-spacing:-.01em}
-.hero p.lead{font-size:19px;color:var(--mut);max-width:46ch;margin:16px 0 26px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:background .15s,transform .15s}
-.btn:hover{background:#b9261b;border-color:#b9261b}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
-.btn.sm{font-size:15px;padding:8px 18px}
-.btn.white{background:#fff;color:var(--red);border-color:#fff}.btn.white:hover{background:#ffe9e6;border-color:#ffe9e6}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
-.trust li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;margin-right:8px}
-.stage{position:relative}
-.disc{width:min(100%,420px);aspect-ratio:1;margin:auto;border-radius:50%;background:var(--card);box-shadow:0 30px 60px -20px rgba(217,47,35,.4);display:grid;place-items:center}
-.disc svg{width:92%;height:92%;animation:spin 70s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.badge{position:absolute;top:2%;right:2%;width:104px;height:104px;border-radius:50%;background:var(--sun);color:#1f1a17;display:grid;place-items:center;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;line-height:1.15;padding:12px;transform:rotate(10deg);box-shadow:0 8px 18px var(--shadow)}
-section{padding:72px 0}
-h2{font-size:clamp(30px,4.6vw,44px)}
-.sub{color:var(--mut);margin:8px 0 34px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px var(--shadow)}
-.pic{background:var(--tint);display:grid;place-items:center;padding:20px}
-.pic svg{width:100%;max-width:175px;height:auto}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-size:22px}.body p{margin:0;color:var(--mut);flex:1;font-size:16px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.price{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px}
-.veg{display:inline-block;width:14px;height:14px;border:2px solid var(--green);border-radius:3px;position:relative;margin-right:9px;vertical-align:1px}
-.veg::after{content:"";position:absolute;inset:2px;background:var(--green);border-radius:50%}
-.promo{background:var(--red);border-color:var(--red);color:#fff;justify-content:center}
-.promo .body p{color:#ffe9e6;flex:0}.promo .body{padding:28px 24px;gap:12px}.promo h3{font-size:28px}
-.alt{background:var(--alt)}
-.ev{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.ev b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--tint);font-size:26px;margin-bottom:12px}
-.ev h3{font-size:21px;margin-bottom:4px}.ev p{margin:0;color:var(--mut);font-size:16px}
-.about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.about p{color:var(--mut);margin:14px 0 0}
-.facts{display:grid;gap:12px}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:600;display:flex;gap:12px;align-items:center}
-.facts div::before{content:"✓";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-size:14px}
-.insta{background:var(--red);color:#fff;text-align:center}
-.insta p{color:#ffe9e6;margin:10px 0 26px}
-.insta .btn{background:#fff;color:#1f1a17;border-color:#fff;font-size:19px;padding:14px 32px}.insta .btn:hover{background:var(--sun);border-color:var(--sun)}
-.find{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 8px 22px var(--shadow)}
-.find svg{display:block;width:100%;height:100%;min-height:240px}
-.find .in{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.addr{font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;font-weight:800;font-size:28px;line-height:1.2;margin:0}
-.find .in p.o{margin:0 0 16px;color:var(--mut)}.find .btn{align-self:flex-start}
-footer{background:#14100e;color:#e9dfd6;padding:52px 0 28px}
-footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
-footer h3{font-size:21px;margin-bottom:8px;color:#fff}footer p{margin:4px 0}footer a{color:var(--sun)}
-:root{--hero:#ffd966;--menubg:#ffe1d9;--altbg:#cdf1da;--aboutbg:#e3d9ff;--findbg:#fff0b8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero:#3b2a08;--menubg:#3a1a16;--altbg:#12301f;--aboutbg:#2a2145;--findbg:#3a3010}}
-:root[data-theme="dark"]{--hero:#3b2a08;--menubg:#3a1a16;--altbg:#12301f;--aboutbg:#2a2145;--findbg:#3a3010}
-.hero{background:var(--hero)}.menu-sec{background:var(--menubg)}.alt{background:var(--altbg)}.about{background:var(--aboutbg)}.find-sec{background:var(--findbg)}
-.badge{background:var(--red);color:#fff}
-@media (max-width:780px){.hero .wrap,.about .wrap,.find{grid-template-columns:1fr}nav a:not(.cta){display:none}.stage{order:-1}.disc{width:min(80%,300px)}section{padding:52px 0}}
-@media (prefers-reduced-motion:reduce){.disc svg{animation:none}.card,.btn{transition:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15100d">
+  <meta name="description" content="Pizza Bro – Fresh vegetarian pizzas in Gujrat Colony, Kothrud, Pune. Good Pizza. Great Vibes!">
+  <title>Pizza Bro | Good Pizza. Great Vibes!</title>
+
+  <style>
+    :root {
+      --red: #e6392e;
+      --yellow: #ffbd35;
+      --dark: #15100d;
+      --dark2: #211813;
+      --cream: #fff8ed;
+      --white: #ffffff;
+      --muted: #b9aaa0;
+      --green: #218c50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(21, 16, 13, 0.96);
+      border-bottom: 1px solid #382820;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-btn {
+      background: transparent;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 25px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 13px 23px;
+      border-radius: 30px;
+      font-weight: 800;
+      border: 0;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #c72b23;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--dark);
+    }
+
+    .btn-yellow:hover {
+      background: #e9a91f;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 85px 0;
+      background:
+        radial-gradient(ellipse at 80% 45%, #49251b 0%, transparent 48%),
+        var(--dark);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--yellow);
+      border: 1px solid #78552c;
+      background: #302116;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 28px;
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pizza-art {
+      width: min(340px, 80vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #d88b32 0 59%, #a94d1f 60% 64%, #e9b45e 65% 70%, #6f351c 71% 74%, transparent 75%);
+      position: relative;
+      box-shadow: 0 20px 65px #0009;
+    }
+
+    .pizza-art::before {
+      content: "🍕";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 210px;
+    }
+
+    .hero-note {
+      position: absolute;
+      bottom: 5px;
+      right: 0;
+      background: var(--yellow);
+      color: var(--dark);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 900;
+      transform: rotate(-5deg);
+    }
+
+    /* COMMON SECTION */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading small {
+      color: var(--red);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* FEATURES */
+    .features {
+      background: var(--cream);
+      color: var(--dark);
+      padding: 28px 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .feature-item {
+      font-weight: 800;
+    }
+
+    .feature-item span {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 5px;
+    }
+
+    /* MENU */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--dark2);
+      border: 1px solid #3c2b22;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-emoji {
+      min-height: 155px;
+      display: grid;
+      place-items: center;
+      background: #302016;
+      font-size: 85px;
+    }
+
+    .menu-info {
+      padding: 20px;
+    }
+
+    .menu-info h3 {
+      color: var(--yellow);
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .menu-info p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 42px;
+      margin-bottom: 16px;
+    }
+
+    .menu-info .btn {
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    /* OFFER */
+    .offer {
+      background: var(--red);
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .offer h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 10px;
+    }
+
+    .offer p {
+      margin-bottom: 22px;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-art {
+      min-height: 290px;
+      border-radius: 22px;
+      background: #f5dfbd;
+      display: grid;
+      place-items: center;
+      font-size: 140px;
+    }
+
+    .about-text h2 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: #66584e;
+      margin-bottom: 15px;
+    }
+
+    .about-text ul {
+      list-style: none;
+      margin: 18px 0 25px;
+    }
+
+    .about-text li {
+      margin: 9px 0;
+      font-weight: bold;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--dark2);
+      border: 1px solid #3c2b22;
+      padding: 25px;
+      border-radius: 17px;
+    }
+
+    .contact-card h3 {
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0c0907;
+      padding: 35px 0;
+      text-align: center;
+      border-top: 1px solid #382820;
+    }
+
+    footer .logo {
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      background: var(--green);
+      color: white;
+      padding: 13px 18px;
+      border-radius: 40px;
+      font-weight: 900;
+      box-shadow: 0 5px 20px #0006;
+    }
+
+    /* MOBILE */
+    @media (max-width: 850px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        min-height: 280px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        min-height: 65px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: var(--dark2);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid #49352a;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 60px 0 45px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .menu-grid {
+        gap: 12px;
+      }
+
+      .menu-emoji {
+        min-height: 115px;
+        font-size: 65px;
+      }
+
+      .menu-info {
+        padding: 13px;
+      }
+
+      .menu-info h3 {
+        font-size: 16px;
+      }
+
+      .menu-info p {
+        font-size: 12px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .about-art {
+        min-height: 210px;
+        font-size: 105px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="offer">First order 10% off! Order on WhatsApp.</div>
-<header><div class="wrap"><a class="logo" href="#top"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffc83d"/><path d="M7 11Q20 4 33 11L20 35Z" fill="#fff6d6" stroke="#2b1410" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11Q20 4 33 11" fill="none" stroke="#c97a22" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="#d9301f"/><circle cx="24" cy="17" r="2.6" fill="#d9301f"/><circle cx="20" cy="25" r="2.6" fill="#d9301f"/></svg><span>Pizza Bro</span></a><nav><a href="#menu">Menu</a><a href="#events">Functions</a><a href="#about">About</a><a href="#find">Find us</a><a class="cta" href="https://wa.me/918796617664?text=Hi%20Pizza%20Bro%2C%20I%20want%20to%20order">Order now</a><button class="lang" id="lang" type="button" aria-label="Change language">मराठी</button></nav></div></header>
 
-<div class="hero" id="top"><div class="wrap">
-<div><h1>Hot, cheesy pizza. Made fresh for you.</h1>
-<p class="lead">Hand-stretched dough, loads of cheese and sauce made every morning. We take orders and deliver all over Pune.</p>
-<div class="btns"><a class="btn" href="https://wa.me/918796617664?text=Hi%20Pizza%20Bro%2C%20I%20want%20to%20order">Order on WhatsApp</a><a class="btn line" href="#menu">See the menu</a></div>
-<ul class="trust"><li>100% Pure Veg</li><li>Open daily, 24 hours</li><li>Orders delivered all over Pune</li></ul></div>
-<div class="stage"><div class="disc"><svg viewBox="0 0 200 200" role="img" aria-label="Pizza Bro Special pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><rect x="50" y="109" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(166 55 114)"/><rect x="51" y="105" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(106 56 110)"/><rect x="113" y="136" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(113 118 141)"/><rect x="101" y="74" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(55 106 79)"/><rect x="142" y="125" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(125 147 130)"/><rect x="154" y="111" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(174 159 116)"/><rect x="67" y="55" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(28 72 60)"/><rect x="140" y="99" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(11 145 104)"/><rect x="107" y="125" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(5 112 130)"/><rect x="54" y="104" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(152 59 109)"/><circle cx="50" cy="94" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="78" cy="64" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="162" cy="99" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="91" cy="65" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="95" cy="119" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="54" cy="134" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="155" cy="85" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="115" cy="157" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="140" cy="95" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="62" cy="60" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="131" cy="119" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><rect x="93" y="74" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(44 101 76)"/><rect x="107" y="109" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(143 115 111)"/><rect x="113" y="140" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(81 121 142)"/><rect x="111" y="148" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(24 119 150)"/><rect x="77" y="80" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(76 85 82)"/><rect x="100" y="131" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(175 108 133)"/><rect x="104" y="65" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(159 112 67)"/><circle cx="110" cy="139" r="6" fill="#2b2b2b"/><circle cx="110" cy="139" r="2.4" fill="#ffd25e"/><circle cx="86" cy="83" r="6" fill="#2b2b2b"/><circle cx="86" cy="83" r="2.4" fill="#ffd25e"/><circle cx="108" cy="132" r="6" fill="#2b2b2b"/><circle cx="108" cy="132" r="2.4" fill="#ffd25e"/><circle cx="83" cy="131" r="6" fill="#2b2b2b"/><circle cx="83" cy="131" r="2.4" fill="#ffd25e"/><circle cx="140" cy="126" r="6" fill="#2b2b2b"/><circle cx="140" cy="126" r="2.4" fill="#ffd25e"/><circle cx="69" cy="77" r="6" fill="#2b2b2b"/><circle cx="69" cy="77" r="2.4" fill="#ffd25e"/><circle cx="142" cy="89" r="6" fill="#2b2b2b"/><circle cx="142" cy="89" r="2.4" fill="#ffd25e"/><rect x="112" y="77" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(28 119 79)"/><rect x="140" y="67" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(45 147 69)"/><rect x="113" y="148" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(169 120 150)"/><rect x="113" y="155" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(159 120 157)"/><rect x="60" y="73" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(19 67 75)"/><rect x="152" y="113" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(43 159 115)"/><rect x="84" y="67" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(148 91 69)"/><rect x="64" y="78" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(32 71 80)"/></svg></div><div class="badge">Starting at ₹120</div></div>
-</div></div>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">PIZZA<span>BRO</span></a>
 
-<section id="menu" class="menu-sec"><div class="wrap">
-<h2>Our menu</h2>
-<p class="sub">100% vegetarian, made fresh when you order.</p>
-<div class="grid">
-<article class="card"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Margherita pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><circle cx="88" cy="123" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="141" cy="120" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="142" cy="116" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="82" cy="108" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="50" cy="126" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="108" cy="149" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><ellipse cx="65" cy="81" rx="9" ry="5" fill="#2f8f3a" transform="rotate(176 65 81)"/><ellipse cx="155" cy="117" rx="9" ry="5" fill="#2f8f3a" transform="rotate(52 155 117)"/><ellipse cx="115" cy="119" rx="9" ry="5" fill="#2f8f3a" transform="rotate(56 115 119)"/><ellipse cx="111" cy="74" rx="9" ry="5" fill="#2f8f3a" transform="rotate(105 111 74)"/><ellipse cx="75" cy="70" rx="9" ry="5" fill="#2f8f3a" transform="rotate(99 75 70)"/><ellipse cx="117" cy="107" rx="9" ry="5" fill="#2f8f3a" transform="rotate(37 117 107)"/><ellipse cx="82" cy="63" rx="9" ry="5" fill="#2f8f3a" transform="rotate(57 82 63)"/><circle cx="59" cy="75" r="1.6" fill="#c4210f"/><circle cx="116" cy="43" r="1.6" fill="#c4210f"/><circle cx="54" cy="77" r="1.6" fill="#c4210f"/><circle cx="95" cy="61" r="1.6" fill="#c4210f"/><circle cx="134" cy="131" r="1.6" fill="#c4210f"/><circle cx="129" cy="141" r="1.6" fill="#c4210f"/><circle cx="70" cy="46" r="1.6" fill="#c4210f"/><circle cx="129" cy="71" r="1.6" fill="#c4210f"/><circle cx="55" cy="70" r="1.6" fill="#c4210f"/><circle cx="136" cy="42" r="1.6" fill="#c4210f"/><circle cx="89" cy="82" r="1.6" fill="#c4210f"/><circle cx="58" cy="44" r="1.6" fill="#c4210f"/><circle cx="90" cy="143" r="1.6" fill="#c4210f"/><circle cx="148" cy="107" r="1.6" fill="#c4210f"/><circle cx="115" cy="114" r="1.6" fill="#c4210f"/><circle cx="125" cy="126" r="1.6" fill="#c4210f"/><circle cx="116" cy="83" r="1.6" fill="#c4210f"/><circle cx="37" cy="80" r="1.6" fill="#c4210f"/><circle cx="125" cy="71" r="1.6" fill="#c4210f"/><circle cx="58" cy="151" r="1.6" fill="#c4210f"/><circle cx="118" cy="125" r="1.6" fill="#c4210f"/><circle cx="105" cy="149" r="1.6" fill="#c4210f"/><circle cx="99" cy="113" r="1.6" fill="#c4210f"/><circle cx="64" cy="139" r="1.6" fill="#c4210f"/><circle cx="81" cy="53" r="1.6" fill="#c4210f"/><circle cx="91" cy="82" r="1.6" fill="#c4210f"/><circle cx="112" cy="36" r="1.6" fill="#c4210f"/><circle cx="65" cy="128" r="1.6" fill="#c4210f"/><circle cx="86" cy="84" r="1.6" fill="#c4210f"/><circle cx="108" cy="129" r="1.6" fill="#c4210f"/><circle cx="112" cy="104" r="1.4" fill="#5a7d2a"/><circle cx="135" cy="126" r="1.4" fill="#5a7d2a"/><circle cx="139" cy="61" r="1.4" fill="#5a7d2a"/><circle cx="99" cy="142" r="1.4" fill="#5a7d2a"/><circle cx="146" cy="145" r="1.4" fill="#5a7d2a"/><circle cx="52" cy="110" r="1.4" fill="#5a7d2a"/><circle cx="134" cy="125" r="1.4" fill="#5a7d2a"/><circle cx="114" cy="73" r="1.4" fill="#5a7d2a"/><circle cx="149" cy="84" r="1.4" fill="#5a7d2a"/><circle cx="84" cy="96" r="1.4" fill="#5a7d2a"/><circle cx="165" cy="91" r="1.4" fill="#5a7d2a"/><circle cx="97" cy="143" r="1.4" fill="#5a7d2a"/><circle cx="107" cy="49" r="1.4" fill="#5a7d2a"/><circle cx="83" cy="130" r="1.4" fill="#5a7d2a"/><circle cx="165" cy="94" r="1.4" fill="#5a7d2a"/><circle cx="125" cy="45" r="1.4" fill="#5a7d2a"/><circle cx="57" cy="95" r="1.4" fill="#5a7d2a"/><circle cx="138" cy="107" r="1.4" fill="#5a7d2a"/><circle cx="76" cy="36" r="1.4" fill="#5a7d2a"/><circle cx="164" cy="73" r="1.4" fill="#5a7d2a"/><circle cx="77" cy="126" r="1.4" fill="#5a7d2a"/><circle cx="111" cy="132" r="1.4" fill="#5a7d2a"/><circle cx="152" cy="62" r="1.4" fill="#5a7d2a"/><circle cx="64" cy="48" r="1.4" fill="#5a7d2a"/><circle cx="64" cy="43" r="1.4" fill="#5a7d2a"/><circle cx="100" cy="51" r="1.4" fill="#5a7d2a"/><circle cx="110" cy="60" r="1.4" fill="#5a7d2a"/><circle cx="144" cy="92" r="1.4" fill="#5a7d2a"/><circle cx="157" cy="80" r="1.4" fill="#5a7d2a"/><circle cx="121" cy="121" r="1.4" fill="#5a7d2a"/></svg></div><div class="body"><h3><span class="veg"></span>Margherita</h3><p>Cheese, tomato, oregano and chilli flakes.</p><div class="row"><span class="price">₹120</span><a class="btn sm" href="https://wa.me/918796617664?text=I%20want%20a%20Margherita">Order</a></div></div></article>
-<article class="card"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Corn Cheese Pizza pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><circle cx="109" cy="160" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="94" cy="80" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="130" cy="100" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="59" cy="111" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="120" cy="153" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="101" cy="114" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="51" cy="132" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="125" cy="122" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="145" cy="119" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="80" cy="69" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="50" cy="101" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="78" cy="88" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="142" cy="85" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="145" cy="84" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="125" cy="77" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="118" cy="83" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="142" cy="130" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="154" cy="82" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="108" cy="125" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="81" cy="99" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="48" cy="98" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="100" cy="113" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="96" cy="141" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="130" cy="49" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="78" cy="116" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="129" cy="95" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="96" cy="112" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="85" cy="123" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="105" cy="140" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="58" cy="124" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="117" cy="112" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="62" cy="95" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="48" cy="98" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="112" cy="105" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="64" cy="131" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="64" cy="149" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="115" cy="74" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/><circle cx="160" cy="113" r="4.5" fill="#ffe14d" stroke="#e0a800" stroke-width="1.2"/></svg></div><div class="body"><h3><span class="veg"></span>Corn Cheese Pizza</h3><p>Sweet corn and loads of cheese.</p><div class="row"><span class="price">₹130</span><a class="btn sm" href="https://wa.me/918796617664?text=I%20want%20a%20Corn%20Cheese%20Pizza">Order</a></div></div></article>
-<article class="card"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Veg Pizza pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><circle cx="62" cy="109" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="108" cy="91" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="116" cy="88" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="88" cy="89" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="88" cy="59" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="117" cy="126" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="40" cy="98" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="106" cy="61" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="128" cy="121" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="94" cy="59" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="97" cy="130" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="111" cy="73" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="113" cy="88" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><rect x="78" y="99" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(76 86 101)"/><rect x="111" y="85" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(107 119 87)"/><rect x="127" y="131" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(161 135 133)"/><rect x="96" y="110" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(15 104 112)"/><rect x="79" y="95" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(15 87 97)"/><rect x="32" y="99" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(76 40 101)"/><rect x="52" y="128" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(17 60 130)"/><rect x="68" y="85" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(110 76 87)"/><rect x="109" y="93" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(100 117 95)"/><circle cx="77" cy="82" r="1.6" fill="#c4210f"/><circle cx="170" cy="98" r="1.6" fill="#c4210f"/><circle cx="81" cy="34" r="1.6" fill="#c4210f"/><circle cx="86" cy="88" r="1.6" fill="#c4210f"/><circle cx="75" cy="52" r="1.6" fill="#c4210f"/><circle cx="136" cy="122" r="1.6" fill="#c4210f"/><circle cx="59" cy="76" r="1.6" fill="#c4210f"/><circle cx="153" cy="95" r="1.6" fill="#c4210f"/><circle cx="113" cy="61" r="1.6" fill="#c4210f"/><circle cx="111" cy="146" r="1.6" fill="#c4210f"/><circle cx="148" cy="130" r="1.6" fill="#c4210f"/><circle cx="103" cy="84" r="1.6" fill="#c4210f"/><circle cx="118" cy="53" r="1.6" fill="#c4210f"/><circle cx="101" cy="160" r="1.6" fill="#c4210f"/><circle cx="108" cy="168" r="1.6" fill="#c4210f"/><circle cx="55" cy="147" r="1.6" fill="#c4210f"/><circle cx="85" cy="73" r="1.6" fill="#c4210f"/><circle cx="99" cy="120" r="1.6" fill="#c4210f"/><circle cx="132" cy="160" r="1.6" fill="#c4210f"/><circle cx="89" cy="91" r="1.6" fill="#c4210f"/><circle cx="111" cy="143" r="1.4" fill="#5a7d2a"/><circle cx="142" cy="91" r="1.4" fill="#5a7d2a"/><circle cx="74" cy="89" r="1.4" fill="#5a7d2a"/><circle cx="45" cy="80" r="1.4" fill="#5a7d2a"/><circle cx="44" cy="118" r="1.4" fill="#5a7d2a"/><circle cx="51" cy="144" r="1.4" fill="#5a7d2a"/><circle cx="87" cy="40" r="1.4" fill="#5a7d2a"/><circle cx="75" cy="101" r="1.4" fill="#5a7d2a"/><circle cx="69" cy="94" r="1.4" fill="#5a7d2a"/><circle cx="154" cy="131" r="1.4" fill="#5a7d2a"/><circle cx="131" cy="103" r="1.4" fill="#5a7d2a"/><circle cx="58" cy="84" r="1.4" fill="#5a7d2a"/><circle cx="32" cy="108" r="1.4" fill="#5a7d2a"/><circle cx="116" cy="94" r="1.4" fill="#5a7d2a"/><circle cx="140" cy="66" r="1.4" fill="#5a7d2a"/><circle cx="35" cy="85" r="1.4" fill="#5a7d2a"/><circle cx="67" cy="59" r="1.4" fill="#5a7d2a"/><circle cx="91" cy="41" r="1.4" fill="#5a7d2a"/><circle cx="85" cy="54" r="1.4" fill="#5a7d2a"/><circle cx="87" cy="85" r="1.4" fill="#5a7d2a"/></svg></div><div class="body"><h3><span class="veg"></span>Veg Pizza</h3><p>Cheese, onion, capsicum, tomato, oregano and chilli flakes.</p><div class="row"><span class="price">₹120</span><a class="btn sm" href="https://wa.me/918796617664?text=I%20want%20a%20Veg%20Pizza">Order</a></div></div></article>
-<article class="card"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Paneer Pizza pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><circle cx="63" cy="82" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="115" cy="154" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="85" cy="78" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="85" cy="129" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="117" cy="100" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="69" cy="76" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="81" cy="62" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="87" cy="79" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="161" cy="93" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="111" cy="103" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="133" cy="87" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="129" cy="79" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><rect x="75" y="105" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(105 83 107)"/><rect x="107" y="76" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(40 115 78)"/><rect x="78" y="106" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(89 86 108)"/><rect x="113" y="52" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(96 121 54)"/><rect x="108" y="78" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(102 116 80)"/><rect x="58" y="133" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(20 66 135)"/><rect x="95" y="76" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(30 103 78)"/><rect x="113" y="41" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(78 121 43)"/><rect x="67" y="112" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(49 72 117)"/><rect x="74" y="76" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(22 79 81)"/><rect x="69" y="102" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(117 74 107)"/><rect x="119" y="45" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(86 124 50)"/><rect x="71" y="129" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(1 76 134)"/><rect x="86" y="59" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(57 91 64)"/><rect x="132" y="115" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(105 137 120)"/><rect x="50" y="132" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(121 55 137)"/><rect x="97" y="140" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(164 102 145)"/><rect x="47" y="89" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(11 52 94)"/></svg></div><div class="body"><h3><span class="veg"></span>Paneer Pizza</h3><p>Cheese, onion, capsicum, tomato and paneer.</p><div class="row"><span class="price">₹150</span><a class="btn sm" href="https://wa.me/918796617664?text=I%20want%20a%20Paneer%20Pizza">Order</a></div></div></article>
-<article class="card"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Pizza Bro Special pizza illustration"><circle cx="100" cy="100" r="94" fill="#d98e2e"/><circle cx="100" cy="100" r="84" fill="#e8a23a"/><circle cx="100" cy="100" r="78" fill="#ffd25e"/><rect x="50" y="109" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(166 55 114)"/><rect x="51" y="105" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(106 56 110)"/><rect x="113" y="136" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(113 118 141)"/><rect x="101" y="74" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(55 106 79)"/><rect x="142" y="125" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(125 147 130)"/><rect x="154" y="111" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(174 159 116)"/><rect x="67" y="55" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(28 72 60)"/><rect x="140" y="99" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(11 145 104)"/><rect x="107" y="125" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(5 112 130)"/><rect x="54" y="104" width="10" height="10" rx="1.5" fill="#fffaf0" stroke="#e0d3b4" transform="rotate(152 59 109)"/><circle cx="50" cy="94" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="78" cy="64" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="162" cy="99" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="91" cy="65" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="95" cy="119" r="10" fill="#e23b2b" stroke="#b3210f" stroke-width="2"/><circle cx="54" cy="134" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="155" cy="85" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="115" cy="157" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="140" cy="95" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="62" cy="60" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><circle cx="131" cy="119" r="7" fill="none" stroke="#d9a6e0" stroke-width="2.5"/><rect x="93" y="74" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(44 101 76)"/><rect x="107" y="109" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(143 115 111)"/><rect x="113" y="140" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(81 121 142)"/><rect x="111" y="148" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(24 119 150)"/><rect x="77" y="80" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(76 85 82)"/><rect x="100" y="131" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(175 108 133)"/><rect x="104" y="65" width="16" height="4.5" rx="2" fill="#2f9e44" transform="rotate(159 112 67)"/><circle cx="110" cy="139" r="6" fill="#2b2b2b"/><circle cx="110" cy="139" r="2.4" fill="#ffd25e"/><circle cx="86" cy="83" r="6" fill="#2b2b2b"/><circle cx="86" cy="83" r="2.4" fill="#ffd25e"/><circle cx="108" cy="132" r="6" fill="#2b2b2b"/><circle cx="108" cy="132" r="2.4" fill="#ffd25e"/><circle cx="83" cy="131" r="6" fill="#2b2b2b"/><circle cx="83" cy="131" r="2.4" fill="#ffd25e"/><circle cx="140" cy="126" r="6" fill="#2b2b2b"/><circle cx="140" cy="126" r="2.4" fill="#ffd25e"/><circle cx="69" cy="77" r="6" fill="#2b2b2b"/><circle cx="69" cy="77" r="2.4" fill="#ffd25e"/><circle cx="142" cy="89" r="6" fill="#2b2b2b"/><circle cx="142" cy="89" r="2.4" fill="#ffd25e"/><rect x="112" y="77" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(28 119 79)"/><rect x="140" y="67" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(45 147 69)"/><rect x="113" y="148" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(169 120 150)"/><rect x="113" y="155" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(159 120 157)"/><rect x="60" y="73" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(19 67 75)"/><rect x="152" y="113" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(43 159 115)"/><rect x="84" y="67" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(148 91 69)"/><rect x="64" y="78" width="14" height="3.5" rx="1.7" fill="#e03a1e" transform="rotate(32 71 80)"/></svg></div><div class="body"><h3><span class="veg"></span>Pizza Bro Special</h3><p>Paneer, cheese, onion, capsicum, tomato, black olives and red paprika.</p><div class="row"><span class="price">₹180</span><a class="btn sm" href="https://wa.me/918796617664?text=I%20want%20a%20Pizza%20Bro%20Special">Order</a></div></div></article>
-<article class="card promo"><div class="body"><h3>Planning a party?</h3><p>We take bulk orders for birthdays, weddings and all family functions.</p><a class="btn sm white" href="https://wa.me/918796617664?text=Hi%20Pizza%20Bro%2C%20I%20want%20to%20book%20a%20bulk%20order%20for%20a%20function">Book a bulk order on WhatsApp</a></div></article>
-</div>
-</div></section>
+        <div class="nav-links" id="navLinks">
+          <a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+          <a href="#menu" data-en="Our Menu" data-mr="मेनू">Our Menu</a>
+          <a href="#about" data-en="About Us" data-mr="आमच्याबद्दल">About Us</a>
+          <a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
+        </div>
 
-<section class="alt" id="events"><div class="wrap">
-<h2>Pizza for every function</h2>
-<p class="sub">We take bulk orders for birthdays, weddings and all family functions.</p>
-<div class="grid">
-<div class="ev"><b aria-hidden="true">🎂</b><h3>Birthday parties</h3><p>Kids’ parties, surprise parties and office celebrations.</p></div>
-<div class="ev"><b aria-hidden="true">💍</b><h3>Weddings</h3><p>Pizza counters and bulk boxes for haldi, sangeet and reception.</p></div>
-<div class="ev"><b aria-hidden="true">🏠</b><h3>Family functions</h3><p>Anniversaries, baby showers, housewarmings and get-togethers.</p></div>
-</div></div></section>
+        <div class="nav-actions">
+          <button class="language-btn" id="languageBtn" type="button">मराठी</button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-<section class="about" id="about"><div class="wrap">
-<div><h2>Three brothers. One oven. A lot of cheese.</h2>
-<p>We’re three brothers who couldn’t find a pizza we actually wanted to eat twice a week. So we started making our own.</p>
-<p>Our dough rests for 24 hours, our sauce is cooked fresh each morning, and every pizza goes out hot.</p></div>
-<div class="facts"><div>Dough rested for 24 hours</div><div>Only veg pizzas, 100% vegetarian</div><div>Orders delivered all over Pune</div><div>Open daily, 24 hours</div></div>
-</div></section>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div>
+          <span class="tag" data-en="100% PURE VEGETARIAN" data-mr="१००% शुद्ध शाकाहारी">100% PURE VEGETARIAN</span>
 
-<section class="insta"><div class="wrap"><h2>Follow us on Instagram</h2><p>See new pizzas, offers and party orders.</p><a class="btn" href="https://instagram.com/pizzabro.in">Follow @pizzabro.in</a></div></section>
+          <h1 data-en="Good Pizza.<br><span>Great Vibes!</span>" data-mr="मस्त पिझ्झा.<br><span>मस्त आनंद!</span>">
+            Good Pizza.<br><span>Great Vibes!</span>
+          </h1>
 
-<section id="find" class="find-sec"><div class="wrap"><h2 style="margin-bottom:28px">Find us</h2>
-<div class="find"><svg viewBox="0 0 320 220" role="img" aria-label="Map pin at Gujrat Colony, Kothrud"><rect width="320" height="220" fill="#dcefe3"/><ellipse cx="60" cy="185" rx="42" ry="26" fill="#b9e2c6"/><ellipse cx="275" cy="45" rx="32" ry="20" fill="#b9e2c6"/><path d="M-10 150L330 70" stroke="#fff" stroke-width="14"/><path d="M110-10L170 230" stroke="#fff" stroke-width="12"/><path d="M-10 40L330 190" stroke="#fff" stroke-width="9"/><path d="M235-10L252 230" stroke="#fff" stroke-width="8"/><g transform="translate(150 118)"><path d="M0 0C-30-30-26-62 0-62C26-62 30-30 0 0Z" fill="#d92f23" stroke="#fff" stroke-width="3"/><circle cy="-42" r="8" fill="#fff"/></g></svg><div class="in"><p class="addr">Gujrat Colony, Kothrud, Pune</p><p class="o">Open daily, 24 hours</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gujrat+Colony+Kothrud+Pune">Get directions</a></div></div>
-</div></section>
+          <p data-en="Fresh, cheesy and delicious vegetarian pizzas made for every pizza lover. Come hungry, leave happy!" data-mr="प्रत्येक पिझ्झा प्रेमीसाठी ताजे, चीजने भरलेले आणि स्वादिष्ट व्हेज पिझ्झा.">
+            Fresh, cheesy and delicious vegetarian pizzas made for every pizza lover. Come hungry, leave happy!
+          </p>
 
-<footer id="contact"><div class="wrap"><div class="cols">
-<div><h3>Pizza Bro</h3><p>Fresh pizza, hot at your door.</p></div>
-<div><h3>Order now</h3><p>WhatsApp: <a href="https://wa.me/918796617664">+91 87966 17664</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=Gujrat+Colony+Kothrud+Pune">Gujrat Colony, Kothrud, Pune</a></p></div>
-<div><h3>Follow us</h3><p>Instagram: <a href="https://instagram.com/pizzabro.in">@pizzabro.in</a></p><p>© 2026 pizzabro.in</p></div>
-</div></div></footer>
-<script>
-(function(){
-var MR={"Menu": "मेनू", "Functions": "कार्यक्रम", "About": "आमच्याबद्दल", "Find us": "आम्हाला भेटा", "Contact": "संपर्क", "First order 10% off! Order on WhatsApp.": "पहिल्या ऑर्डरवर १०% सूट! WhatsApp वर ऑर्डर करा.", "100% Pure Veg": "१००% शुद्ध शाकाहारी", "Hot, cheesy pizza. Made fresh for you.": "गरमागरम, चीजी पिझ्झा. तुमच्यासाठी ताजा बनवलेला.", "Hand-stretched dough, loads of cheese and sauce made every morning. We take orders and deliver all over Pune.": "हाताने बनवलेला बेस, भरपूर चीज आणि रोज सकाळी ताजा सॉस. आम्ही संपूर्ण पुण्यात ऑर्डर घेतो आणि डिलिव्हरी करतो.", "See the menu": "मेनू पहा", "Order on WhatsApp": "WhatsApp वर ऑर्डर करा", "Our menu": "आमचा मेनू", "100% vegetarian, made fresh when you order.": "१००% शाकाहारी, ऑर्डर केल्यावर ताजे बनवले जाते.", "Cheese, tomato, oregano and chilli flakes.": "चीज, टोमॅटो, ओरेगानो आणि चिली फ्लेक्स.", "Sweet corn and loads of cheese.": "स्वीट कॉर्न आणि भरपूर चीज.", "Cheese, onion, capsicum, tomato, oregano and chilli flakes.": "चीज, कांदा, ढोबळी मिरची, टोमॅटो, ओरेगानो आणि चिली फ्लेक्स.", "Cheese, onion, capsicum, tomato and paneer.": "चीज, कांदा, ढोबळी मिरची, टोमॅटो आणि पनीर.", "Paneer, cheese, onion, capsicum, tomato, black olives and red paprika.": "पनीर, चीज, कांदा, ढोबळी मिरची, टोमॅटो, ब्लॅक ऑलिव्ह आणि रेड पॅप्रिका.", "Order": "ऑर्डर करा", "Pizza for every function": "प्रत्येक कार्यक्रमासाठी पिझ्झा", "We take bulk orders for birthdays, weddings and all family functions.": "वाढदिवस, लग्न आणि सर्व कौटुंबिक कार्यक्रमांसाठी आम्ही बल्क ऑर्डर घेतो.", "Birthday parties": "वाढदिवस पार्ट्या", "Kids’ parties, surprise parties and office celebrations.": "लहान मुलांच्या पार्ट्या, सरप्राईज पार्ट्या आणि ऑफिस सेलिब्रेशन.", "Weddings": "लग्न समारंभ", "Pizza counters and bulk boxes for haldi, sangeet and reception.": "हळद, संगीत आणि रिसेप्शनसाठी पिझ्झा काउंटर आणि बल्क बॉक्स.", "Family functions": "कौटुंबिक कार्यक्रम", "Anniversaries, baby showers, housewarmings and get-togethers.": "वर्धापनदिन, डोहाळे जेवण, गृहप्रवेश आणि गेट-टुगेदर.", "Book a bulk order on WhatsApp": "WhatsApp वर बल्क ऑर्डर बुक करा", "Three brothers. One oven. A lot of cheese.": "तीन भाऊ. एक ओव्हन. भरपूर चीज.", "We’re three brothers who couldn’t find a pizza we actually wanted to eat twice a week. So we started making our own.": "आम्ही तीन भाऊ. आठवड्यातून दोनदा खावासा वाटेल असा पिझ्झा कुठेच मिळत नव्हता, म्हणून आम्ही स्वतःच बनवायला सुरुवात केली.", "Our dough rests for 24 hours, our sauce is cooked fresh each morning, and every pizza goes out hot.": "आमचे पीठ २४ तास मुरवले जाते, सॉस रोज सकाळी ताजा बनतो आणि प्रत्येक पिझ्झा गरमागरम पोहोचतो.", "Dough rested for 24 hours": "पीठ २४ तास मुरवलेले", "Only veg pizzas, 100% vegetarian": "फक्त शाकाहारी पिझ्झा, १००% व्हेज", "Orders delivered all over Pune": "संपूर्ण पुण्यात ऑर्डर डिलिव्हरी", "Open daily, 24 hours": "रोज उघडे, २४ तास", "Follow us on Instagram": "आम्हाला Instagram वर फॉलो करा", "See new pizzas, offers and party orders.": "नवीन पिझ्झा, ऑफर्स आणि पार्टी ऑर्डर्स पहा.", "Follow @pizzabro.in": "@pizzabro.in फॉलो करा", "Gujrat Colony, Kothrud, Pune": "गुजरात कॉलनी, कोथरूड, पुणे", "Get directions": "Google Maps वर मार्ग पहा", "Fresh pizza, hot at your door.": "ताजा पिझ्झा, गरमागरम तुमच्या दारात.", "Order now": "आत्ताच ऑर्डर करा", "Follow us": "फॉलो करा", "Starting at ₹120": "₹१२० पासून सुरू", "Bulk orders for functions": "कार्यक्रमांसाठी बल्क ऑर्डर", "Planning a party?": "पार्टी प्लॅन करताय?"};
-var items=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
-while(n=w.nextNode()){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.id==='lang')continue;var t=n.nodeValue.trim();if(MR[t])items.push([n,n.nodeValue,n.nodeValue.replace(t,MR[t])]);}
-var btn=document.getElementById('lang');
-function set(l){items.forEach(function(i){i[0].nodeValue=l==='mr'?i[2]:i[1];});document.documentElement.lang=l==='mr'?'mr':'en';btn.textContent=l==='mr'?'English':'\u092e\u0930\u093e\u0920\u0940';try{localStorage.setItem('lang',l);}catch(e){}}
-btn.addEventListener('click',function(){set(document.documentElement.lang==='mr'?'en':'mr');});
-try{if(localStorage.getItem('lang')==='mr')set('mr');}catch(e){}
-})();
-</script>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-yellow" data-en="Explore Menu" data-mr="मेनू पाहा">Explore Menu</a>
+            <a href="#" class="btn whatsapp-link" data-en="Order on WhatsApp" data-mr="WhatsApp वर ऑर्डर करा">Order on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="pizza-art"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <div class="features">
+      <div class="container feature-grid">
+        <div class="feature-item">
+          <span>🌱</span>
+          <div data-en="100% Vegetarian" data-mr="१००% शाकाहारी">100% Vegetarian</div>
+        </div>
+        <div class="feature-item">
+          <span>🧀</span>
+          <div data-en="Cheesy & Delicious" data-mr="चीजने भरलेला स्वाद">Cheesy & Delicious</div>
+        </div>
+        <div class="feature-item">
+          <span>🛵</span>
+          <div data-en="Delivery Available" data-mr="डिलिव्हरी उपलब्ध">Delivery Available</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <small data-en="TASTE THE LOVE" data-mr="चवीचा आनंद घ्या">TASTE THE LOVE</small>
+          <h2 data-en="Our Popular Pizzas 🍕" data-mr="आमचे लोकप्रिय पिझ्झा 🍕">Our Popular Pizzas 🍕</h2>
+          <p data-en="Something delicious for every pizza lover." data-mr="प्रत्येक पिझ्झा प्रेमीसाठी काहीतरी खास.">Something delicious for every pizza lover.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-emoji">🍕</div>
+            <div class="menu-info">
+              <h3>Margherita</h3>
+              <p data-en="Classic cheese pizza with delicious flavour." data-mr="चीजने भरलेला क्लासिक आणि स्वादिष्ट पिझ्झा.">Classic cheese pizza with delicious flavour.</p>
+              <a href="#" class="btn whatsapp-link" data-en="Order Now" data-mr="आता ऑर्डर करा">Order Now</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-emoji">🍕</div>
+            <div class="menu-info">
+              <h3>Farmhouse</h3>
+              <p data-en="A tasty mix of vegetables and cheese." data-mr="ताज्या भाज्या आणि चीज यांचा स्वादिष्ट संगम.">A tasty mix of vegetables and cheese.</p>
+              <a href="#" class="btn whatsapp-link" data-en="Order Now" data-mr="आता ऑर्डर करा">Order Now</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-emoji">🍕</div>
+            <div class="menu-info">
+              <h3>Paneer Pizza</h3>
+              <p data-en="Delicious paneer topping with cheesy goodness." data-mr="पनीर टॉपिंग आणि चीजचा स्वादिष्ट अनुभव.">Delicious paneer topping with cheesy goodness.</p>
+              <a href="#" class="btn whatsapp-link" data-en="Order Now" data-mr="आता ऑर्डर करा">Order Now</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-emoji">🍕</div>
+            <div class="menu-info">
+              <h3>Veggie Delight</h3>
+              <p data-en="A colourful combination of tasty veggies." data-mr="चविष्ट भाज्यांचा रंगतदार संगम.">A colourful combination of tasty veggies.</p>
+              <a href="#" class="btn whatsapp-link" data-en="Order Now" data-mr="आता ऑर्डर करा">Order Now</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER -->
+    <section class="offer">
+      <div class="container">
+        <h2 data-en="🎉 Get 10% OFF on Your First Order!" data-mr="🎉 पहिल्या ऑर्डरवर १०% सूट!">🎉 Get 10% OFF on Your First Order!</h2>
+        <p data-en="Your first Pizza Bro experience just got better." data-mr="Pizza Bro सोबतचा पहिला अनुभव आणखी खास बनवा.">Your first Pizza Bro experience just got better.</p>
+        <a href="#" class="btn btn-yellow whatsapp-link" data-en="Claim Your Offer" data-mr="ऑफर मिळवा">Claim Your Offer</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-art">🍕</div>
+
+        <div class="about-text">
+          <h2 data-en="More Than Pizza, It's a Vibe!" data-mr="फक्त पिझ्झा नाही, हा एक आनंद आहे!">More Than Pizza, It's a Vibe!</h2>
+
+          <p data-en="Welcome to Pizza Bro! We believe good food brings people together. Our goal is to serve delicious vegetarian pizzas and make every bite memorable." data-mr="Pizza Bro मध्ये तुमचे स्वागत आहे! चांगले जेवण माणसांना जोडते. स्वादिष्ट व्हेज पिझ्झा देणे हे आमचे ध्येय आहे.">
+            Welcome to Pizza Bro! We believe good food brings people together. Our goal is to serve delicious vegetarian pizzas and make every bite memorable.
+          </p>
+
+          <ul>
+            <li data-en="✓ 100% Pure Vegetarian" data-mr="✓ १००% शुद्ध शाकाहारी">✓ 100% Pure Vegetarian</li>
+            <li data-en="✓ Fresh and tasty pizzas" data-mr="✓ ताजे आणि स्वादिष्ट पिझ्झा">✓ Fresh and tasty pizzas</li>
+            <li data-en="✓ Orders for parties and events" data-mr="✓ पार्टी आणि कार्यक्रमांसाठी ऑर्डर">✓ Orders for parties and events</li>
+          </ul>
+
+          <a href="#" class="btn whatsapp-link" data-en="Contact Us" data-mr="आमच्याशी संपर्क साधा">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <small data-en="LET'S CONNECT" data-mr="चला संपर्क साधूया">LET'S CONNECT</small>
+          <h2 data-en="Find Your Pizza Bro ❤️" data-mr="तुमचा Pizza Bro ❤️">Find Your Pizza Bro ❤️</h2>
+          <p data-en="We are happy to hear from you!" data-mr="तुमच्याशी बोलायला आम्हाला आनंद होईल!">We are happy to hear from you!</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>📍 <span data-en="Our Location" data-mr="आमचे ठिकाण">Our Location</span></h3>
+            <p>Gujrat Colony, Kothrud, Pune, Maharashtra</p>
+            <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&query=Gujrat+Colony+Kothrud+Pune" target="_blank" rel="noopener" data-en="Get Directions" data-mr="रस्ता पाहा">Get Directions</a>
+          </div>
+
+          <div class="contact-card">
+            <h3>💬 <span data-en="Order on WhatsApp" data-mr="WhatsApp वर ऑर्डर करा">Order on WhatsApp</span></h3>
+            <p data-en="Message us for orders, enquiries and bulk bookings." data-mr="ऑर्डर, चौकशी आणि मोठ्या ऑर्डरसाठी आम्हाला मेसेज करा.">Message us for orders, enquiries and bulk bookings.</p>
+            <a href="#" class="btn whatsapp-link" data-en="Chat with Us" data-mr="आमच्याशी चॅट करा">Chat with Us</a>
+          </div>
+
+          <div class="contact-card">
+            <h3>📸 Instagram</h3>
+            <p data-en="Follow us for updates, offers and pizza vibes." data-mr="नवीन अपडेट्स आणि ऑफर्ससाठी आम्हाला फॉलो करा.">Follow us for updates, offers and pizza vibes.</p>
+            <a class="btn btn-yellow" href="https://www.instagram.com/pizzabro.in/" target="_blank" rel="noopener">Follow @pizzabro.in</a>
+          </div>
+
+          <div class="contact-card">
+            <h3>🕒 <span data-en="Opening Hours" data-mr="वेळ">Opening Hours</span></h3>
+            <p data-en="Open 24 hours" data-mr="२४ तास सुरू">Open 24 hours</p>
+            <p data-en="For orders and enquiries, contact us on WhatsApp." data-mr="ऑर्डर आणि चौकशीसाठी WhatsApp वर संपर्क करा.">For orders and enquiries, contact us on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <a href="#" class="logo">PIZZA<span>BRO</span></a>
+      <p>Good Pizza. Great Vibes!</p>
+
+      <div class="footer-links">
+        <a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+        <a href="#menu" data-en="Menu" data-mr="मेनू">Menu</a>
+        <a href="#about" data-en="About" data-mr="आमच्याबद्दल">About</a>
+        <a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
+      </div>
+
+      <p>© <span id="year"></span> Pizza Bro. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float whatsapp-link" aria-label="Order on WhatsApp">💬 WhatsApp</a>
+
+  <script>
+    // IMPORTANT: Replace this with your WhatsApp number.
+    // Example: 919876543210 (country code + number, no + sign or spaces)
+    const WHATSAPP_NUMBER = "8796617664";
+
+    // WhatsApp order links
+    document.querySelectorAll(".whatsapp-link").forEach(function(link) {
+      link.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        if (WHATSAPP_NUMBER.includes("X")) {
+          alert("Please add your WhatsApp number in the website code first.");
+          return;
+        }
+
+        const message = "Hello Pizza Bro! I want to know more about your pizzas and place an order.";
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+        window.open(url, "_blank", "noopener");
+      });
+    });
+
+    // Language toggle
+    let currentLanguage = "en";
+    const languageBtn = document.getElementById("languageBtn");
+
+    languageBtn.addEventListener("click", function() {
+      currentLanguage = currentLanguage === "en" ? "mr" : "en";
+
+      document.querySelectorAll("[data-en][data-mr]").forEach(function(element) {
+        element.innerHTML = element.getAttribute("data-" + currentLanguage);
+      });
+
+      languageBtn.textContent = currentLanguage === "en" ? "मराठी" : "English";
+      document.documentElement.lang = currentLanguage === "en" ? "en" : "mr";
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function() {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
