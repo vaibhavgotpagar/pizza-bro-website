@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://vaibhavgotpagar.github.io/pizza-bro-website/sitemap.xml
